@@ -8,6 +8,8 @@ markdown: kramdown
 highlighter: rouge
 permalink: /:categories/:year-:month-:day/
 flings:
+  - year: 2027
+    url: /2027-spring-fling/
   - year: 2025
     url: /2025-fall-fling/
   - year: 2023
