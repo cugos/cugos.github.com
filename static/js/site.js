@@ -67,13 +67,7 @@ function buildMapMarker(elem, markers) {
   if (!markers) {
     var coordinates = [elem.getAttribute('data-latitude'), elem.getAttribute('data-longitude')];
     map.setView(coordinates, 12);
-    var marker = L.marker(coordinates, {
-      icon: L.mapbox.marker.icon({
-        'marker-size': 'large',
-        'marker-symbol': 'building',
-        'marker-color': '#3f75a2'
-      })
-    }).addTo(map);
+    var marker = L.circleMarker(coordinates, markerStyle('#3f75a2')).addTo(map);
     if (elem.getAttribute('data-popup')) marker.bindPopup(elem.getAttribute('data-popup'));
   } else {
     map.setView([0,0], 3);
@@ -91,13 +85,13 @@ function buildMapMarker(elem, markers) {
 }
 
 function createMarker(info) {
-  var marker = L.marker([info.latitude, info.longitude], {
-    icon: L.mapbox.marker.icon({
-      'marker-size': 'large',
-      'marker-symbol': info.icon || 'star',
-      'marker-color': info.color || '#3f75a2'
-    })
-  });
+  var marker = L.circleMarker(
+    [info.latitude, info.longitude], markerStyle(info.color || '#3f75a2')
+  );
   if (info.content) marker.bindPopup(info.content);
   return marker;
+}
+
+function markerStyle(color) {
+  return {radius: 8, color: '#ffffff', weight: 2, fillColor: color, fillOpacity: 1};
 }
